@@ -1,0 +1,89 @@
+name: Update open source contributions
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-contributions
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Count merged PRs and update the profile
+        shell: python
+        run: |
+          import base64
+          import json
+          import os
+          import re
+          import subprocess
+          from collections import Counter
+          from urllib.parse import quote_plus
+
+          def api(*args):
+              return json.loads(subprocess.check_output(['gh', 'api', *args]))
+
+          login = os.environ['GITHUB_REPOSITORY_OWNER']
+          repo = os.environ['GITHUB_REPOSITORY']
+          query = """query($login:String!, $endCursor:String) {
+            user(login:$login) {
+              pullRequests(states:MERGED, first:100, after:$endCursor) {
+                nodes { repository { nameWithOwner visibility } }
+                pageInfo { hasNextPage endCursor }
+              }
+            }
+          }"""
+          pages = api('graphql', '--paginate', '--slurp', '-f', 'login=' + login, '-f', 'query=' + query)
+          counts = Counter()
+          for page in pages:
+              if page.get('errors'):
+                  raise RuntimeError('Incomplete GitHub response')
+              for pr in page['data']['user']['pullRequests']['nodes']:
+                  project = pr and pr.get('repository')
+                  if not project or project['visibility'] != 'PUBLIC':
+                      continue
+                  path = project['nameWithOwner']
+                  if path.split('/')[0].lower() != login.lower():
+                      counts[path] += 1
+          if not counts:
+              raise RuntimeError('Empty contribution list, keeping existing profile')
+
+          rows = []
+          filters = quote_plus(f'is:pr is:merged author:{login}')
+          for path, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].lower())):
+              name = path.split('/')[1]
+              label = 'PR' if n == 1 else 'PRs'
+              rows.append(f'- **{name}** · [{n} merged {label}](https://github.com/{path}/pulls?q={filters})')
+              print(path, n)
+
+          endpoint = f'repos/{repo}/contents/README.md'
+          file = api(endpoint)
+          old = base64.b64decode(file['content']).decode()
+          start = '<!-- contributions:start -->'
+          end = '<!-- contributions:end -->'
+          if start not in old and end not in old:
+              # Only bootstrap the original profile layout.
+              if not re.fullmatch(r'## Open Source Contributions\n\n(?:- \*\*[^\n]+ merged PRs?\]\(https://github.com/[^\n]+\)\n)+', old):
+                  raise RuntimeError('Unexpected README layout')
+              old_section = old.split('\n\n', 1)[1]
+              new = old.removesuffix(old_section) + '\n'.join([start, *rows, end, ''])
+          else:
+              if old.count(start) != 1 or old.count(end) != 1 or old.index(start) > old.index(end):
+                  raise RuntimeError('Check README markers')
+              new = old.split(start)[0] + '\n'.join([start, *rows, end]) + old.split(end)[1]
+
+          if new != old:
+              content = base64.b64encode(new.encode()).decode()
+              api(endpoint, '--method', 'PUT', '-f', 'sha=' + file['sha'], '-f', 'content=' + content,
+                  '-f', 'message=Update merged open source PR counts')
+              print('Updated README')
+          else:
+              print('No changes')
