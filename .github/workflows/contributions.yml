@@ -59,7 +59,7 @@ jobs:
           rows = []
           filters = quote_plus(f'is:pr is:merged author:{login}')
           for path, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].lower())):
-              name = path.split('/')[1]
+              name = {'modelscope/evalscope': 'EvalScope'}.get(path, path.split('/')[1])
               label = 'PR' if n == 1 else 'PRs'
               rows.append(f'- **{name}** · [{n} merged {label}](https://github.com/{path}/pulls?q={filters})')
               print(path, n)
@@ -69,16 +69,9 @@ jobs:
           old = base64.b64decode(file['content']).decode()
           start = '<!-- contributions:start -->'
           end = '<!-- contributions:end -->'
-          if start not in old and end not in old:
-              # Only bootstrap the original profile layout.
-              if not re.fullmatch(r'## Open Source Contributions\n\n(?:- \*\*[^\n]+ merged PRs?\]\(https://github.com/[^\n]+\)\n)+', old):
-                  raise RuntimeError('Unexpected README layout')
-              old_section = old.split('\n\n', 1)[1]
-              new = old.removesuffix(old_section) + '\n'.join([start, *rows, end, ''])
-          else:
-              if old.count(start) != 1 or old.count(end) != 1 or old.index(start) > old.index(end):
-                  raise RuntimeError('Check README markers')
-              new = old.split(start)[0] + '\n'.join([start, *rows, end]) + old.split(end)[1]
+          if old.count(start) != 1 or old.count(end) != 1 or old.index(start) > old.index(end):
+              raise RuntimeError('Check README markers')
+          new = old.split(start)[0] + '\n'.join([start, *rows, end]) + old.split(end)[1]
 
           if new != old:
               content = base64.b64encode(new.encode()).decode()
