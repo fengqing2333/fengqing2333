@@ -36,13 +36,17 @@ jobs:
           query = """query($login:String!, $endCursor:String) {
             user(login:$login) {
               pullRequests(states:MERGED, first:100, after:$endCursor) {
-                nodes { repository { nameWithOwner visibility } }
+                nodes { repository { nameWithOwner visibility description } }
                 pageInfo { hasNextPage endCursor }
               }
             }
           }"""
           pages = api('graphql', '--paginate', '--slurp', '-f', 'login=' + login, '-f', 'query=' + query)
           counts = Counter()
+          descriptions = {
+              'modelscope/evalscope': 'EvalScope evaluates language and multimodal models on standard benchmarks. It also measures inference latency and throughput.',
+              'flagos-ai/FlagGems': 'FlagGems uses Triton to implement high-performance PyTorch operators for a range of AI accelerators.',
+          }
           for page in pages:
               if page.get('errors'):
                   raise RuntimeError('Incomplete GitHub response')
@@ -53,6 +57,9 @@ jobs:
                   path = project['nameWithOwner']
                   if path.split('/')[0].lower() != login.lower():
                       counts[path] += 1
+                      if path not in descriptions:
+                          summary = ' '.join((project['description'] or '').split())
+                          descriptions[path] = re.sub(r'([^\w\s])', r'\\\1', summary)
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
@@ -61,8 +68,12 @@ jobs:
           for path, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].lower())):
               name = {'modelscope/evalscope': 'EvalScope'}.get(path, path.split('/')[1])
               label = 'PR' if n == 1 else 'PRs'
-              rows.append(f'- **{name}** · [{n} merged {label}](https://github.com/{path}/pulls?q={filters})')
+              url = f'https://github.com/{path}'
+              rows.extend(['', f'**[{name}]({url})** · [{n} merged {label}]({url}/pulls?q={filters})'])
+              if descriptions[path]:
+                  rows.extend(['', descriptions[path]])
               print(path, n)
+          rows.append('')
 
           endpoint = f'repos/{repo}/contents/README.md'
           file = api(endpoint)
