@@ -36,16 +36,17 @@ jobs:
           query = """query($login:String!, $endCursor:String) {
             user(login:$login) {
               pullRequests(states:MERGED, first:100, after:$endCursor) {
-                nodes { repository { nameWithOwner visibility description } }
+                nodes { repository { nameWithOwner visibility description owner { avatarUrl(size: 64) } } }
                 pageInfo { hasNextPage endCursor }
               }
             }
           }"""
           pages = api('graphql', '--paginate', '--slurp', '-f', 'login=' + login, '-f', 'query=' + query)
           counts = Counter()
+          avatars = {}
           descriptions = {
-              'modelscope/evalscope': 'EvalScope evaluates language and multimodal models on standard benchmarks. It also measures inference latency and throughput.',
-              'flagos-ai/FlagGems': 'FlagGems uses Triton to implement high-performance PyTorch operators for a range of AI accelerators.',
+              'modelscope/evalscope': 'A framework for evaluating language and multimodal models and benchmarking inference speed.',
+              'flagos-ai/FlagGems': 'A library of PyTorch operators written in Triton for GPUs and other AI accelerators.',
           }
           for page in pages:
               if page.get('errors'):
@@ -57,6 +58,7 @@ jobs:
                   path = project['nameWithOwner']
                   if path.split('/')[0].lower() != login.lower():
                       counts[path] += 1
+                      avatars[path] = project['owner']['avatarUrl']
                       if path not in descriptions:
                           summary = ' '.join((project['description'] or '').split())
                           descriptions[path] = re.sub(r'([^\w\s])', r'\\\1', summary)
@@ -69,7 +71,10 @@ jobs:
               name = {'modelscope/evalscope': 'EvalScope'}.get(path, path.split('/')[1])
               label = 'PR' if n == 1 else 'PRs'
               url = f'https://github.com/{path}'
-              rows.extend(['', f'**[{name}]({url})** · [{n} merged {label}]({url}/pulls?q={filters})'])
+              icon = f'<img src="{avatars[path]}" width="24" height="24" align="center" alt="">'
+              project_link = f'[{icon}]({url})&nbsp; **[{name}]({url})**'
+              pr_link = f'[{n} merged {label} →]({url}/pulls?q={filters})'
+              rows.extend(['', f'{project_link} &ensp;·&ensp; {pr_link}'])
               if descriptions[path]:
                   rows.extend(['', descriptions[path]])
               print(path, n)
