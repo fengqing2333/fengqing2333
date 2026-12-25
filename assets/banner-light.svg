@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="188" viewBox="0 0 860 188">
+<title>fengqing · AI Evaluation and Inference Systems</title>
+<style>
+text{font-family:'Segoe UI',Arial,'Microsoft YaHei',sans-serif;fill:#1f2328}
+.m{font-family:Consolas,monospace;letter-spacing:1.25px;fill:#57606a}
+.off{fill:#f5f8fc;stroke:#d0d7de}.on{fill:#cce7fe;stroke:#a5cef2;animation:sweep 4s infinite ease-in-out}.diag{fill:#129565;animation:flash 4s infinite ease-in-out}
+@keyframes sweep{22%{fill:#38bdf8}38%{fill:#818cf8}64%{fill:#cce7fe}}
+@keyframes flash{24%{fill:#34d399}44%{fill:#38bdf8}}
+@keyframes blink{50%{opacity:.14}}.cursor{animation:blink 1.4s infinite}
+@media(prefers-reduced-motion:reduce){.on,.diag,.cursor{animation:none}}
+</style>
+<defs>
+<radialGradient id="g" cx=".83" cy=".48" r=".5"><stop stop-color="#e0efff"/><stop offset="1" stop-color="#fbfdfd"/></radialGradient>
+<pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".8" fill="#57606a" opacity=".15"/></pattern>
+<linearGradient id="a"><stop stop-color="#0ea5e9"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="858" height="186" rx="12" fill="url(#g)" stroke="#d0d7de"/>
+<rect x="2" y="2" width="856" height="184" rx="12" fill="url(#p)"/>
+<circle cx="40" cy="34" r="7" fill="#129565" opacity=".14"/><circle cx="40" cy="34" r="3.4" fill="#129565"/>
+<text class="m" x="54" y="38" font-size="11" font-weight="600">AI EVALUATION · INFERENCE SYSTEMS · OPEN SOURCE</text>
+<text x="36" y="83" font-weight="700" font-size="38" letter-spacing="-1" textLength="153" lengthAdjust="spacingAndGlyphs">fengqing</text>
+<rect class="cursor" x="195" y="55" width="3" height="30" rx="1" fill="#0ea5e9"/>
+<rect x="36" y="96" width="56" height="2.5" fill="url(#a)"/>
+<text x="36" y="121" font-size="14">I build tools to evaluate language models and study when their predictions change.</text>
+<text x="36" y="144" font-size="13" style="fill:#57606a">研究大模型工具调用的可靠性、训练过程中的预测变化与推理性能。</text>
+<text class="m" x="36" y="169" font-size="10">TOOLFIT · EVALFLOW · EVALSCOPE · FLAGGEMS · INSPECT AI</text>
+<g text-anchor="middle" font-size="9">
+<text class="m" x="748" y="20">CAUSAL MASK [8×8]</text>
+<path d="M680 35v-9h9 M807 26h9v9 M680 153v9h9 M807 162h9v-9" fill="none" stroke="#57606a"/>
+<rect x="690" y="36" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-0.00s"/>
+<rect x="705" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.14s"/>
+<rect x="720" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.28s"/>
+<rect x="735" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.42s"/>
+<rect x="750" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.56s"/>
+<rect x="765" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.70s"/>
+<rect x="780" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.84s"/>
+<rect x="795" y="36" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.98s"/>
+<rect x="690" y="51" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.14s"/>
+<rect x="705" y="51" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-0.28s"/>
+<rect x="720" y="51" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.42s"/>
+<rect x="735" y="51" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.56s"/>
+<rect x="750" y="51" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.70s"/>
+<rect x="765" y="51" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.84s"/>
+<rect x="780" y="51" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.98s"/>
+<rect x="795" y="51" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.12s"/>
+<rect x="690" y="66" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.28s"/>
+<rect x="705" y="66" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.42s"/>
+<rect x="720" y="66" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-0.56s"/>
+<rect x="735" y="66" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.70s"/>
+<rect x="750" y="66" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.84s"/>
+<rect x="765" y="66" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.98s"/>
+<rect x="780" y="66" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.12s"/>
+<rect x="795" y="66" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.26s"/>
+<rect x="690" y="81" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.42s"/>
+<rect x="705" y="81" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.56s"/>
+<rect x="720" y="81" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.70s"/>
+<rect x="735" y="81" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-0.84s"/>
+<rect x="750" y="81" width="12" height="12" rx="2.3" class="off" style="animation-delay:-0.98s"/>
+<rect x="765" y="81" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.12s"/>
+<rect x="780" y="81" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.26s"/>
+<rect x="795" y="81" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.40s"/>
+<rect x="690" y="96" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.56s"/>
+<rect x="705" y="96" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.70s"/>
+<rect x="720" y="96" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.84s"/>
+<rect x="735" y="96" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.98s"/>
+<rect x="750" y="96" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-1.12s"/>
+<rect x="765" y="96" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.26s"/>
+<rect x="780" y="96" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.40s"/>
+<rect x="795" y="96" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.54s"/>
+<rect x="690" y="111" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.70s"/>
+<rect x="705" y="111" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.84s"/>
+<rect x="720" y="111" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.98s"/>
+<rect x="735" y="111" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.12s"/>
+<rect x="750" y="111" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.26s"/>
+<rect x="765" y="111" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-1.40s"/>
+<rect x="780" y="111" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.54s"/>
+<rect x="795" y="111" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.68s"/>
+<rect x="690" y="126" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.84s"/>
+<rect x="705" y="126" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.98s"/>
+<rect x="720" y="126" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.12s"/>
+<rect x="735" y="126" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.26s"/>
+<rect x="750" y="126" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.40s"/>
+<rect x="765" y="126" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.54s"/>
+<rect x="780" y="126" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-1.68s"/>
+<rect x="795" y="126" width="12" height="12" rx="2.3" class="off" style="animation-delay:-1.82s"/>
+<rect x="690" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-0.98s"/>
+<rect x="705" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.12s"/>
+<rect x="720" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.26s"/>
+<rect x="735" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.40s"/>
+<rect x="750" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.54s"/>
+<rect x="765" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.68s"/>
+<rect x="780" y="141" width="12" height="12" rx="2.3" class="on" style="animation-delay:-1.82s"/>
+<rect x="795" y="141" width="12" height="12" rx="2.3" class="diag" style="animation-delay:-1.96s"/>
+<text class="m" x="748" y="177">SELF-ATTENTION</text></g></svg>
