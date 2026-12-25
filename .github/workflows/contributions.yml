@@ -61,7 +61,7 @@ jobs:
                       avatars[path] = project['owner']['avatarUrl']
                       if path not in descriptions:
                           summary = ' '.join((project['description'] or '').split())
-                          descriptions[path] = re.sub(r'([^\w\s])', r'\\\1', summary)
+                          descriptions[path] = summary
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
