@@ -1,4 +1,6 @@
-## Open Source Contributions
+![fengqing — AI Evaluation & Inference Systems](assets/profile-wave.svg)
+
+## Open Source · 开源贡献
 
 <!-- contributions:start -->
 
@@ -28,3 +30,17 @@
 </table>
 
 <!-- contributions:end -->
+
+## Selected Projects · 精选项目
+
+### [ToolFit](https://github.com/fengqing2333/ToolFit) · Reliable tool calling
+
+When should a model call a tool, ask for missing information, or explain that no tool fits? ToolFit tests all three decisions and isolates how tool order affects them.
+
+在 Qwen2.5-1.5B 的一组有位置偏差的训练数据上，仅调整工具顺序后重新训练，主测整组通过率从 **60% 提升到 89%**。常规基线为 87.8%，3B 模型未复现同等幅度的提升。
+
+### [EvalFlow](https://github.com/fengqing2333/EvalFlow) · Checkpoint comparison
+
+How often does a small evaluation set rank two checkpoints in the wrong order? EvalFlow compares predictions question by question and computes the exact probability of a ranking reversal.
+
+在 ARC-Easy 上固定 Pythia-410M 的预测结果，从 2,366 道题中随机抽取相同的 200 道题。将 143k 步检查点分别与 10k、50k 步比较，排名反转概率分别为 **2.44% 和 20.72%**。

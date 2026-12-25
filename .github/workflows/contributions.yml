@@ -36,7 +36,7 @@ jobs:
           query = """query($login:String!, $endCursor:String) {
             user(login:$login) {
               pullRequests(states:MERGED, first:100, after:$endCursor) {
-                nodes { repository { nameWithOwner visibility description owner { avatarUrl(size: 96) } } }
+                nodes { repository { nameWithOwner visibility owner { avatarUrl(size: 96) } } }
                 pageInfo { hasNextPage endCursor }
               }
             }
@@ -44,10 +44,10 @@ jobs:
           pages = api('graphql', '--paginate', '--slurp', '-f', 'login=' + login, '-f', 'query=' + query)
           counts = Counter()
           avatars = {}
-          descriptions = {
-              'modelscope/evalscope': 'ModelScope’s evaluation framework helps teams compare language and multimodal models, then measure inference latency and throughput under load.',
-              'flagos-ai/FlagGems': 'FlagGems provides Triton kernels for PyTorch operators so teams can run the same model code across different AI accelerators.',
-              'UKGovernmentBEIS/inspect_ai': 'The UK AI Security Institute built Inspect to evaluate language models on tasks involving tool use, multi-turn conversations and automated scoring.',
+          scopes = {
+              'modelscope/evalscope': ('Multimodal scoring, streaming requests and remote task limits', '多模态评分、流式请求参数与远程任务数量限制'),
+              'flagos-ai/FlagGems': ('In-place division on non-contiguous PyTorch tensors', '非连续张量的原地除法与步长处理'),
+              'UKGovernmentBEIS/inspect_ai': ('API documentation for evaluation end times', '明确评测成功、取消或失败时的结束时间记录规则'),
           }
           for page in pages:
               if page.get('errors'):
@@ -60,16 +60,13 @@ jobs:
                   if path.split('/')[0].lower() != login.lower():
                       counts[path] += 1
                       avatars[path] = project['owner']['avatarUrl']
-                      if path not in descriptions:
-                          summary = ' '.join((project['description'] or '').split())
-                          descriptions[path] = summary
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
           rows = [
               '', '<table>', '<thead><tr>',
               '<th width="155" align="left">Project</th>',
-              '<th align="left">Description</th>',
+              '<th align="left">Contribution scope</th>',
               '<th width="115" align="center">Merged&nbsp;PRs</th>',
               '</tr></thead>', '<tbody>',
           ]
@@ -81,10 +78,12 @@ jobs:
               icon = f'<img src="{escape(avatars[path])}" width="32" height="32" align="middle" alt="{name}">'
               project = f'<a href="{url}">{icon}</a>&nbsp;&nbsp;<strong><a href="{url}">{name}</a></strong>'
               prs = f'<a href="{url}/pulls?q={filters}">{n}</a>'
+              en, zh = scopes.get(path, ('Merged contributions', '点击数量查看合并记录'))
+              scope = f'{escape(en)}<br><sub>{escape(zh)}</sub>'
               rows.extend([
                   '<tr>',
                   f'<td width="155" align="left" valign="middle">{project}</td>',
-                  f'<td align="left">{escape(descriptions[path])}</td>',
+                  f'<td align="left">{scope}</td>',
                   f'<td align="center" valign="middle">{prs}</td>',
                   '</tr>',
               ])
@@ -107,3 +106,4 @@ jobs:
               print('Updated README')
           else:
               print('No changes')
+
