@@ -49,11 +49,6 @@ jobs:
               'flagos-ai/FlagGems': 'FlagGems provides Triton kernels for PyTorch operators so teams can run the same model code across different AI accelerators.',
               'UKGovernmentBEIS/inspect_ai': 'The UK AI Security Institute built Inspect to evaluate language models on tasks involving tool use, multi-turn conversations and automated scoring.',
           }
-          highlights = {
-              'modelscope/evalscope': (2561, 'I fixed a scoring bug in MicroVQA, CCBench and MMBench that could mark correct answers wrong after choices were shuffled.'),
-              'flagos-ai/FlagGems': (10777, 'I fixed in-place division on strided tensors so dividing `x[:, ::2]` leaves the odd columns untouched.'),
-              'UKGovernmentBEIS/inspect_ai': (7599, 'I clarified the API documentation for `EvalStats.completed_at` so readers know that cancelled and failed runs also record an end time.'),
-          }
           for page in pages:
               if page.get('errors'):
                   raise RuntimeError('Incomplete GitHub response')
@@ -71,21 +66,17 @@ jobs:
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
-          rows = []
+          rows = ['', '| Project | Description | Merged&nbsp;PRs |', '| :--- | :--- | ---: |']
           filters = quote_plus(f'is:pr is:merged author:{login}')
           for path, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].lower())):
               name = {'modelscope/evalscope': 'EvalScope', 'UKGovernmentBEIS/inspect_ai': 'Inspect AI'}.get(path, path.split('/')[1])
-              label = 'PR' if n == 1 else 'PRs'
               url = f'https://github.com/{path}'
-              icon = f'<img src="{avatars[path]}" width="24" height="24" align="center" alt="">'
-              project_link = f'[{icon}]({url})&nbsp; **[{name}]({url})**'
-              pr_link = f'[{n} merged {label} →]({url}/pulls?q={filters})'
-              rows.extend(['', f'{project_link} &ensp;·&ensp; {pr_link}'])
-              if descriptions[path]:
-                  rows.extend(['', descriptions[path]])
-              if path in highlights:
-                  number, contribution = highlights[path]
-                  rows.extend(['', f'**[#{number}]({url}/pull/{number})** &nbsp; {contribution}'])
+              icon = f'<img src="{avatars[path]}" width="20" height="20" align="center" alt="">'
+              name = name.replace(' ', '&nbsp;')
+              project_link = f'[{icon}&nbsp;**{name}**]({url})'
+              pr_link = f'[{n}]({url}/pulls?q={filters})'
+              description = descriptions[path].replace('|', '&#124;')
+              rows.append(f'| {project_link} | {description} | {pr_link} |')
               print(path, n)
           rows.append('')
 
