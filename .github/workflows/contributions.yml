@@ -36,14 +36,13 @@ jobs:
           query = """query($login:String!, $endCursor:String) {
             user(login:$login) {
               pullRequests(states:MERGED, first:100, after:$endCursor) {
-                nodes { repository { nameWithOwner visibility description owner { avatarUrl(size: 64) } } }
+                nodes { repository { nameWithOwner visibility description } }
                 pageInfo { hasNextPage endCursor }
               }
             }
           }"""
           pages = api('graphql', '--paginate', '--slurp', '-f', 'login=' + login, '-f', 'query=' + query)
           counts = Counter()
-          avatars = {}
           descriptions = {
               'modelscope/evalscope': 'ModelScope’s evaluation framework helps teams compare language and multimodal models, then measure inference latency and throughput under load.',
               'flagos-ai/FlagGems': 'FlagGems provides Triton kernels for PyTorch operators so teams can run the same model code across different AI accelerators.',
@@ -59,21 +58,19 @@ jobs:
                   path = project['nameWithOwner']
                   if path.split('/')[0].lower() != login.lower():
                       counts[path] += 1
-                      avatars[path] = project['owner']['avatarUrl']
                       if path not in descriptions:
                           summary = ' '.join((project['description'] or '').split())
                           descriptions[path] = summary
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
-          rows = ['', '| Project | Description | Merged&nbsp;PRs |', '| :--- | :--- | ---: |']
+          rows = ['', '| Project | Description | Merged&nbsp;PRs |', '| :---: | :--- | :---: |']
           filters = quote_plus(f'is:pr is:merged author:{login}')
           for path, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].lower())):
               name = {'modelscope/evalscope': 'EvalScope', 'UKGovernmentBEIS/inspect_ai': 'Inspect AI'}.get(path, path.split('/')[1])
               url = f'https://github.com/{path}'
-              icon = f'<img src="{avatars[path]}" width="20" height="20" align="center" alt="">'
               name = name.replace(' ', '&nbsp;')
-              project_link = f'[{icon}&nbsp;**{name}**]({url})'
+              project_link = f'**[{name}]({url})**'
               pr_link = f'[{n}]({url}/pulls?q={filters})'
               description = descriptions[path].replace('|', '&#124;')
               rows.append(f'| {project_link} | {description} | {pr_link} |')
