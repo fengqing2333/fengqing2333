@@ -3,13 +3,6 @@
   <img src="assets/banner-light.svg" alt="fengqing · AI Evaluation and Inference Systems" width="100%">
 </picture>
 
-<p align="right">
-  <a href="https://github.com/search?q=author%3Afengqing2333+is%3Apr+is%3Apublic+-user%3Afengqing2333&amp;type=pullrequests">Public PRs</a> ·
-  <a href="https://github.com/fengqing2333?tab=repositories">Repositories</a> ·
-  <a href="https://github.com/fengqing2333/ToolFit">ToolFit</a> ·
-  <a href="https://github.com/fengqing2333/EvalFlow">EvalFlow</a>
-</p>
-
 <img src="assets/beam.svg" width="100%" alt="">
 
 ## Open Source · 开源贡献
