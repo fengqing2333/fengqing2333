@@ -12,6 +12,6 @@ FlagGems implements PyTorch operators in Triton for training and running large l
 
 [<img src="https://avatars.githubusercontent.com/u/19221939?s=64&v=4" width="24" height="24" align="center" alt="">](https://github.com/UKGovernmentBEIS/inspect_ai)&nbsp; **[inspect_ai](https://github.com/UKGovernmentBEIS/inspect_ai)** &ensp;·&ensp; [1 merged PR →](https://github.com/UKGovernmentBEIS/inspect_ai/pulls?q=is%3Apr+is%3Amerged+author%3Afengqing2333)
 
-Inspect\: A framework for large language model evaluations
+Inspect: A framework for large language model evaluations
 
 <!-- contributions:end -->
