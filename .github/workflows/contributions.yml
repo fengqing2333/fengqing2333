@@ -68,7 +68,7 @@ jobs:
 
           rows = [
               '', '<table>', '<thead><tr>',
-              '<th width="175" align="left">Project</th>',
+              '<th width="155" align="left">Project</th>',
               '<th align="left">Description</th>',
               '<th width="115" align="center">Merged&nbsp;PRs</th>',
               '</tr></thead>', '<tbody>',
@@ -78,12 +78,12 @@ jobs:
               name = {'modelscope/evalscope': 'EvalScope', 'UKGovernmentBEIS/inspect_ai': 'Inspect AI'}.get(path, path.split('/')[1])
               url = f'https://github.com/{path}'
               name = name.replace(' ', '&nbsp;')
-              icon = f'<img src="{escape(avatars[path])}" width="32" height="32" align="center" alt="">'
-              project = f'<a href="{url}">{icon}&nbsp;&nbsp;<strong>{name}</strong></a>'
+              icon = f'<img src="{escape(avatars[path])}" width="32" height="32" align="middle" alt="{name}">'
+              project = f'<a href="{url}">{icon}</a>&nbsp;&nbsp;<strong><a href="{url}">{name}</a></strong>'
               prs = f'<a href="{url}/pulls?q={filters}">{n}</a>'
               rows.extend([
                   '<tr>',
-                  f'<td width="175" align="left" valign="middle">{project}</td>',
+                  f'<td width="155" align="left" valign="middle">{project}</td>',
                   f'<td align="left">{escape(descriptions[path])}</td>',
                   f'<td align="center" valign="middle">{prs}</td>',
                   '</tr>',
