@@ -23,7 +23,7 @@ jobs:
           import base64
           import json
           import os
-          import re
+          from html import escape
           import subprocess
           from collections import Counter
           from urllib.parse import quote_plus
@@ -66,19 +66,30 @@ jobs:
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
-          rows = ['', '| Logo | Project | Description | Merged&nbsp;PRs |', '| :---: | :---: | :--- | :---: |']
+          rows = [
+              '', '<table>', '<thead><tr>',
+              '<th width="175" align="left">Project</th>',
+              '<th align="left">Description</th>',
+              '<th width="115" align="center">Merged&nbsp;PRs</th>',
+              '</tr></thead>', '<tbody>',
+          ]
           filters = quote_plus(f'is:pr is:merged author:{login}')
           for path, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].lower())):
               name = {'modelscope/evalscope': 'EvalScope', 'UKGovernmentBEIS/inspect_ai': 'Inspect AI'}.get(path, path.split('/')[1])
               url = f'https://github.com/{path}'
               name = name.replace(' ', '&nbsp;')
-              project_link = f'**[{name}]({url})**'
-              pr_link = f'[{n}]({url}/pulls?q={filters})'
-              description = descriptions[path].replace('|', '&#124;')
-              icon = f'[<img src="{avatars[path]}" width="40" height="40" alt="{name}">]({url})'
-              rows.append(f'| {icon} | {project_link} | {description} | {pr_link} |')
+              icon = f'<img src="{escape(avatars[path])}" width="32" height="32" align="center" alt="">'
+              project = f'<a href="{url}">{icon}&nbsp;&nbsp;<strong>{name}</strong></a>'
+              prs = f'<a href="{url}/pulls?q={filters}">{n}</a>'
+              rows.extend([
+                  '<tr>',
+                  f'<td width="175" align="left" valign="middle">{project}</td>',
+                  f'<td align="left">{escape(descriptions[path])}</td>',
+                  f'<td align="center" valign="middle">{prs}</td>',
+                  '</tr>',
+              ])
               print(path, n)
-          rows.append('')
+          rows.extend(['</tbody>', '</table>', ''])
 
           endpoint = f'repos/{repo}/contents/README.md'
           file = api(endpoint)
