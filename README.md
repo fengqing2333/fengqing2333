@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3c2cb37">
-  <img src="assets/banner-light.svg?v=3c2cb37" alt="fengqing · Multimodal LLMs and Model Evaluation" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fengqing2333/fengqing2333/3c2cb371b494505985044aa4486af9f4fd5c312b/assets/banner-dark.svg">
+  <img src="https://raw.githubusercontent.com/fengqing2333/fengqing2333/3c2cb371b494505985044aa4486af9f4fd5c312b/assets/banner-light.svg" alt="fengqing · Multimodal LLMs and Model Evaluation" width="100%">
 </picture>
 
 <img src="assets/beam.svg" width="100%" alt="">
