@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="fengqing · AI Evaluation and Inference Systems" width="100%">
+  <img src="assets/banner-light.svg" alt="fengqing · Multimodal LLMs and Model Evaluation" width="100%">
 </picture>
 
 <img src="assets/beam.svg" width="100%" alt="">
