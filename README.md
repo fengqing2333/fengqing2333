@@ -38,14 +38,14 @@
 
 ## Selected Projects · 精选项目
 
-### [ToolFit](https://github.com/fengqing2333/ToolFit) · Reliable tool calling
+### [ToolFit](https://github.com/fengqing2333/ToolFit) · 大模型工具调用可靠性
 
-When should a model call a tool, ask for missing information, or explain that no tool fits? ToolFit tests all three decisions and isolates how tool order affects them.
+ToolFit trains and tests language models to decide when to call a tool, ask for missing details, or explain that no tool fits.
 
-在 Qwen2.5-1.5B 的一组有位置偏差的训练数据上，仅调整工具顺序后重新训练，主测整组通过率从 **60% 提升到 89%**。常规基线为 87.8%，3B 模型未复现同等幅度的提升。
+**缺少必填参数时，模型会追问，还是拿无关信息凑数？** 在一组含干扰编号的测试中，模型误调用工具 83 次，其中 **82 次**直接把干扰编号当成了缺失参数。
 
-### [EvalFlow](https://github.com/fengqing2333/EvalFlow) · Checkpoint comparison
+### [EvalFlow](https://github.com/fengqing2333/EvalFlow) · 大模型训练评测与回归分析
 
-How often does a small evaluation set rank two checkpoints in the wrong order? EvalFlow compares predictions question by question and computes the exact probability of a ranking reversal.
+EvalFlow compares model checkpoints question by question and calculates how often a smaller test set would reverse their ranking.
 
-在 ARC-Easy 上固定 Pythia-410M 的预测结果，从 2,366 道题中随机抽取相同的 200 道题。将 143k 步检查点分别与 10k、50k 步比较，排名反转概率分别为 **2.44% 和 20.72%**。
+**准确率没变，哪些题却答错了？** 在 OpenBookQA 上，Pythia-410M 的两个训练检查点都答对了 90 道题。逐题对比发现，**25 道从对变错，另有 25 道从错变对**，恰好相互抵消。
