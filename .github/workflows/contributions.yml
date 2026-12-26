@@ -36,7 +36,7 @@ jobs:
           query = """query($login:String!, $endCursor:String) {
             user(login:$login) {
               pullRequests(states:MERGED, first:100, after:$endCursor) {
-                nodes { repository { nameWithOwner visibility owner { avatarUrl(size: 96) } } }
+                nodes { repository { nameWithOwner visibility description owner { avatarUrl(size: 96) } } }
                 pageInfo { hasNextPage endCursor }
               }
             }
@@ -44,10 +44,16 @@ jobs:
           pages = api('graphql', '--paginate', '--slurp', '-f', 'login=' + login, '-f', 'query=' + query)
           counts = Counter()
           avatars = {}
-          scopes = {
-              'modelscope/evalscope': ('Multimodal scoring, streaming requests and remote task limits', '多模态评分、流式请求参数与远程任务数量限制'),
-              'flagos-ai/FlagGems': ('In-place division on non-contiguous PyTorch tensors', '非连续张量的原地除法与步长处理'),
-              'UKGovernmentBEIS/inspect_ai': ('API documentation for evaluation end times', '明确评测成功、取消或失败时的结束时间记录规则'),
+          descriptions = {
+              'modelscope/evalscope': (
+                  'ModelScope’s framework for benchmarking language and multimodal models and load testing inference services.',
+                  '魔搭社区的模型评测框架，用于比较语言模型和多模态模型的表现，并在并发请求下测量推理延迟和吞吐量。'),
+              'flagos-ai/FlagGems': (
+                  'A Triton library that accelerates PyTorch operators across GPUs and other AI chips.',
+                  '基于 Triton 的高性能算子库，让同一套 PyTorch 模型代码能在多种 GPU 和 AI 芯片上加速运行。'),
+              'UKGovernmentBEIS/inspect_ai': (
+                  'The UK AI Security Institute’s framework for evaluating language models and AI agents.',
+                  '英国 AI 安全研究所开发的评测框架，支持构建多轮对话和工具调用任务，并对模型或智能体的表现自动评分。'),
           }
           for page in pages:
               if page.get('errors'):
@@ -60,13 +66,14 @@ jobs:
                   if path.split('/')[0].lower() != login.lower():
                       counts[path] += 1
                       avatars[path] = project['owner']['avatarUrl']
+                      descriptions.setdefault(path, (project['description'] or '—', ''))
           if not counts:
               raise RuntimeError('Empty contribution list, keeping existing profile')
 
           rows = [
               '', '<table>', '<thead><tr>',
               '<th width="155" align="left">Project</th>',
-              '<th align="left">Contribution scope</th>',
+              '<th align="left">Project overview</th>',
               '<th width="115" align="center">Merged&nbsp;PRs</th>',
               '</tr></thead>', '<tbody>',
           ]
@@ -78,12 +85,14 @@ jobs:
               icon = f'<img src="{escape(avatars[path])}" width="32" height="32" align="middle" alt="{name}">'
               project = f'<a href="{url}">{icon}</a>&nbsp;&nbsp;<strong><a href="{url}">{name}</a></strong>'
               prs = f'<a href="{url}/pulls?q={filters}">{n}</a>'
-              en, zh = scopes.get(path, ('Merged contributions', '点击数量查看合并记录'))
-              scope = f'{escape(en)}<br><sub>{escape(zh)}</sub>'
+              en, zh = descriptions[path]
+              summary = escape(en)
+              if zh:
+                  summary += f'<br><sub>{escape(zh)}</sub>'
               rows.extend([
                   '<tr>',
                   f'<td width="155" align="left" valign="middle">{project}</td>',
-                  f'<td align="left">{scope}</td>',
+                  f'<td align="left">{summary}</td>',
                   f'<td align="center" valign="middle">{prs}</td>',
                   '</tr>',
               ])
