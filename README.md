@@ -5,7 +5,7 @@
 
 <img src="assets/beam.svg" width="100%" alt="">
 
-## Open Source · 开源贡献
+## Open Source
 
 <!-- contributions:start -->
 
@@ -36,7 +36,7 @@
 
 <!-- contributions:end -->
 
-## Selected Projects · 精选项目
+## Selected Projects
 
 ### [ToolFit](https://github.com/fengqing2333/ToolFit) — LLM Post-Training & Reliability Diagnostics for Tool Calling
 
