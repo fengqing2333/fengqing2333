@@ -19,7 +19,7 @@
 <tr>
 <td width="155" align="left" valign="middle"><a href="https://github.com/modelscope/evalscope"><img src="https://avatars.githubusercontent.com/u/109945100?s=96&amp;v=4" width="32" height="32" align="middle" alt="EvalScope"></a>&nbsp;&nbsp;<strong><a href="https://github.com/modelscope/evalscope">EvalScope</a></strong></td>
 <td align="left">ModelScope’s framework for benchmarking language and multimodal models and load testing inference services.<br><sub>魔搭社区的模型评测框架，用于比较语言模型和多模态模型的表现，并在并发请求下测量推理延迟和吞吐量。</sub></td>
-<td align="center" valign="middle"><a href="https://github.com/modelscope/evalscope/pulls?q=is%3Apr+is%3Amerged+author%3Afengqing2333">3</a></td>
+<td align="center" valign="middle"><a href="https://github.com/modelscope/evalscope/pulls?q=is%3Apr+is%3Amerged+author%3Afengqing2333">4</a></td>
 </tr>
 <tr>
 <td width="155" align="left" valign="middle"><a href="https://github.com/flagos-ai/FlagGems"><img src="https://avatars.githubusercontent.com/u/242732894?s=96&amp;v=4" width="32" height="32" align="middle" alt="FlagGems"></a>&nbsp;&nbsp;<strong><a href="https://github.com/flagos-ai/FlagGems">FlagGems</a></strong></td>
