@@ -24,7 +24,7 @@
 <tr>
 <td width="155" align="left" valign="middle"><a href="https://github.com/flagos-ai/FlagGems"><img src="https://avatars.githubusercontent.com/u/242732894?s=96&amp;v=4" width="32" height="32" align="middle" alt="FlagGems"></a>&nbsp;&nbsp;<strong><a href="https://github.com/flagos-ai/FlagGems">FlagGems</a></strong></td>
 <td align="left">A Triton library that accelerates PyTorch operators across GPUs and other AI chips.<br><sub>基于 Triton 的高性能算子库，让同一套 PyTorch 模型代码能在多种 GPU 和 AI 芯片上加速运行。</sub></td>
-<td align="center" valign="middle"><a href="https://github.com/flagos-ai/FlagGems/pulls?q=is%3Apr+is%3Amerged+author%3Afengqing2333">1</a></td>
+<td align="center" valign="middle"><a href="https://github.com/flagos-ai/FlagGems/pulls?q=is%3Apr+is%3Amerged+author%3Afengqing2333">2</a></td>
 </tr>
 <tr>
 <td width="155" align="left" valign="middle"><a href="https://github.com/UKGovernmentBEIS/inspect_ai"><img src="https://avatars.githubusercontent.com/u/19221939?s=96&amp;v=4" width="32" height="32" align="middle" alt="Inspect&nbsp;AI"></a>&nbsp;&nbsp;<strong><a href="https://github.com/UKGovernmentBEIS/inspect_ai">Inspect&nbsp;AI</a></strong></td>
